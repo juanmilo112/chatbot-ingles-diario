@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot Inglés Diario</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #fff);
+      padding: 20px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00796b;
+    }
+
+    #chat {
+      border: 2px solid #b2dfdb;
+      background: #ffffff;
+      padding: 15px;
+      height: 400px;
+      overflow-y: scroll;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .btn-group button, button {
+      flex: 1;
+      margin: 5px;
+      padding: 12px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    .speak-btn {
+      background-color: #26a69a;
+      margin-left: 10px;
+      font-size: 14px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .speak-btn:hover {
+      background-color: #00796b;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h2>🤖 Chatbot Inglés Diario</h2>
+  <div id="chat"></div>
+
+  <div class="btn-group">
+    <button onclick="showConversation('romantico')">❤️ Romántico</button>
+    <button onclick="showConversation('divertido')">😄 Divertido</button>
+    <button onclick="showConversation('pregunta')">❓ Pregunta</button>
+  </div>
+
+  <button onclick="showDailyConversation()">📅 Conversación del día</button>
+
+  <input type="text" id="userPhrase" placeholder="Escribe tu frase en inglés..." />
+  <button onclick="analyzePhrase()">✍️ Analizar mi frase</button>
+
+  <script>
+    const rutinaSemanal = [
+      {
+        tu: "How was your weekend?",
+        ella: "It was nice! I went hiking with some friends.",
+        respuesta: "That sounds amazing! Where did you go hiking?"
+      },
+      {
+        tu: "I’m learning English because of you.",
+        ella: "Really? That’s so sweet!",
+        respuesta: "You inspire me to improve every day."
+      },
+      {
+        tu: "You make me smile every day.",
+        ella: "Aww, you’re adorable!",
+        respuesta: "I guess I’m just happy when I talk to you."
+      },
+      {
+        tu: "Can we talk later today?",
+        ella: "Sure! I’ll be free after 7.",
+        respuesta: "Perfect! I’ll message you then."
+      },
+      {
+        tu: "I love hearing about your day.",
+        ella: "Haha, even when it’s boring?",
+        respuesta: "Yes! You make even boring things sound fun."
+      },
+      {
+        tu: "You’re very special to me.",
+        ella: "That means a lot. You’re special too.",
+        respuesta: "I’m really glad we met."
+      },
+      {
+        tu: "I’m happy we’re getting to know each other.",
+        ella: "Me too. It feels natural and easy.",
+        respuesta: "Talking to you is the best part of my day."
+      }
+    ];
+
+    const conversaciones = {
+      romantico: [
+        {
+          tu: "You’re very special to me.",
+          ella: "That’s so sweet! You’re special to me too.",
+          respuesta: "I’m really happy we met."
+        },
+        {
+          tu: "I love talking to you.",
+          ella: "Me too! I enjoy our conversations a lot.",
+          respuesta: "You always make my day better."
+        }
+      ],
+      divertido: [
+        {
+          tu: "You’re fun to talk to!",
+          ella: "Haha, thanks! You’re fun too!",
+          respuesta: "We should talk more often!"
+        },
+        {
+          tu: "I laughed a lot today, thanks to you.",
+          ella: "Glad I could make you laugh!",
+          respuesta: "You have the best jokes!"
+        }
+      ],
+      pregunta: [
+        {
+          tu: "What are your plans for today?",
+          ella: "I’m going to work, and maybe watch a movie later.",
+          respuesta: "Sounds nice! What movie are you thinking of?"
+        },
+        {
+          tu: "Can we talk later?",
+          ella: "Of course! Just message me when you're free.",
+          respuesta: "Great! I’ll text you tonight."
+        }
+      ]
+    };
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      speechSynthesis.speak(utterance);
+    }
+
+    function showConversation(tipo) {
+      const chat = document.getElementById("chat");
+      const item = conversaciones[tipo][Math.floor(Math.random() * conversaciones[tipo].length)];
+      chat.innerHTML += `<p><strong>Tú:</strong> ${item.tu} <button class="speak-btn" onclick="speak('${item.tu}')">🔊</button></p>`;
+      chat.innerHTML += `<p><strong>Ella:</strong> ${item.ella} <button class="speak-btn" onclick="speak('${item.ella}')">🔊</button></p>`;
+      chat.innerHTML += `<p><strong>Tú podrías responder:</strong> ${item.respuesta} <button class="speak-btn" onclick="speak('${item.respuesta}')">🔊</button></p>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function showDailyConversation() {
+      const chat = document.getElementById("chat");
+      const day = new Date().getDay();
+      const item = rutinaSemanal[day];
+      chat.innerHTML += `<p><strong>Conversación del día:</strong></p>`;
+      chat.innerHTML += `<p><strong>Tú:</strong> ${item.tu} <button class="speak-btn" onclick="speak('${item.tu}')">🔊</button></p>`;
+      chat.innerHTML += `<p><strong>Ella:</strong> ${item.ella} <button class="speak-btn" onclick="speak('${item.ella}')">🔊</button></p>`;
+      chat.innerHTML += `<p><strong>Tú podrías responder:</strong> ${item.respuesta} <button class="speak-btn" onclick="speak('${item.respuesta}')">🔊</button></p>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function analyzePhrase() {
+      const input = document.getElementById("userPhrase").value.trim();
+      const chat = document.getElementById("chat");
+
+      if (!input) return;
+
+      // Corrección básica simulada
+      let correction = input;
+      if (input.toLowerCase() === "i want talk you later") {
+        correction = "I want to talk to you later.";
+      }
+
+      // Respuestas simuladas
+      const respuestas = [
+        "Sure! Just message me when you're free.",
+        "Sounds good. I’ll be waiting.",
+        "Of course! Let’s talk later tonight."
+      ];
+
+      // Sugerencia para continuar
+      const continuar = [
+        "Great! I’ll text you around 8.",
+        "Perfect! I’m looking forward to it.",
+        "Awesome! I’ll call you after dinner."
+      ];
+
+      chat.innerHTML += `<p><strong>Tu frase:</strong> ${input}</p>`;
+      chat.innerHTML += `<p><strong>Corrección sugerida:</strong> ${correction} <button class="speak-btn" onclick="speak('${correction}')">🔊</button></p>`;
+      chat.innerHTML += `<p><strong>Ella podría decir:</strong> ${respuestas[Math.floor(Math.random() * respuestas.length)]}</p>`;
+      chat.innerHTML += `<p><strong>Tú podrías responder:</strong> ${continuar[Math.floor(Math.random() * continuar.length)]}</p>`;
+      chat.scrollTop = chat.scrollHeight;
+      document.getElementById("userPhrase").value = "";
+    }
+  </script>
+</body>
+</html>
